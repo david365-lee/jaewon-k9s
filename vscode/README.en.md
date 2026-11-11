@@ -1,5 +1,7 @@
 # Jaewon K9s for VS Code
 
+After installation the extension activates at VS Code startup and automatically installs missing K9s v0.51.0 and kubectl v1.37.2 from official downloads, verifying SHA-256 checksums. Tools are stored in extension storage without administrator privileges or PATH changes. Windows, macOS, and Linux x64/arm64 are supported. Existing installations and custom executable paths take priority. Download failures offer installation help, path settings, and retry. Internet access is required for initial setup; kubeconfig and cluster authentication remain user-provided.
+
 **Jaewon K9s** is a free VS Code extension that launches locally installed K9s in the integrated terminal. Select a local or remote Kubernetes context first. This is a separate product from the Docker Desktop extension in the parent directory.
 
 [한국어](https://github.com/david365-lee/jaewon-k9s/blob/main/vscode/README.md) · [日本語](https://github.com/david365-lee/jaewon-k9s/blob/main/vscode/README.ja.md) · [简体中文](https://github.com/david365-lee/jaewon-k9s/blob/main/vscode/README.zh-CN.md) · [Marketplace listing description](https://github.com/david365-lee/jaewon-k9s/blob/main/vscode/docs/marketplace-description.en.md)
@@ -18,15 +20,14 @@ Improved and distributed for free by **jaewon**, a developer from South Korea.
 ## Requirements
 
 - VS Code 1.90 or later (desktop)
-- `kubectl` installed and on `PATH`, or configured through `jaewonK9s.kubectlPath`
-- K9s installed locally and on `PATH`, or configured through `jaewonK9s.k9sPath`
+- Internet access for automatic setup, or existing tools/custom executable paths
 - A kubeconfig containing the contexts you want to use
 
 The extension does not bundle K9s or kubectl. Remote clusters require working network access, VPN, authentication plugins, and credentials from the VS Code host. Docker Desktop is not required for this VS Code edition.
 
 ## Use
 
-1. Install the extension and verify that `kubectl` and `k9s` work in the same user environment as VS Code.
+1. Install the extension and wait for automatic tool setup to finish.
 2. Run **Jaewon K9s: Open K9s for a Kubernetes Context** from the Command Palette, or press `Ctrl+Alt+K` (`Cmd+Alt+K` on macOS).
 3. Search the combined list and select a context. Each item shows its local/remote type, current-context status, cluster, and API endpoint.
 4. K9s opens in a new integrated terminal with that context explicitly selected.
@@ -77,10 +78,10 @@ npm test
 npm run package
 ```
 
-The package command creates `jaewon-k9s-0.1.9.vsix`. Install it locally with:
+The package command creates `jaewon-k9s-0.1.11.vsix`. Install it locally with:
 
 ```powershell
-code --install-extension jaewon-k9s-0.1.9.vsix
+code --install-extension jaewon-k9s-0.1.11.vsix
 ```
 
 The VS Code package icon is the transparent 128×128 PNG at [`icon.png`](https://github.com/david365-lee/jaewon-k9s/blob/main/vscode/icon.png); [`icon.svg`](https://github.com/david365-lee/jaewon-k9s/blob/main/vscode/icon.svg) is its editable vector source. The same PNG can be used in the publisher's extension listing.
@@ -90,7 +91,7 @@ The VS Code package icon is the transparent 128×128 PNG at [`icon.png`](https:/
 Update the existing Marketplace listing through the publisher management page:
 
 1. Review the manifest, localized metadata, icon, translated READMEs, and `docs/marketplace-description.<locale>.md`.
-2. Build and test the VSIX. To set its filename explicitly, use `npx @vscode/vsce package --out jaewon-k9s-0.1.9.vsix`.
+2. Build and test the VSIX. To set its filename explicitly, use `npx @vscode/vsce package --out jaewon-k9s-0.1.11.vsix`.
 3. In Visual Studio Marketplace publisher management, select **Jaewon K9s → More Actions → Update**, then upload the VSIX.
 
 Update the existing `jaewon-k9s` listing rather than creating a new extension. The manifest and package include the icon and localized extension metadata.

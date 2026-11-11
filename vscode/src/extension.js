@@ -5,6 +5,7 @@ const { execFile } = require('node:child_process');
 const { createContextQuickPickItems, parseContexts } = require('./context');
 const { terminalEnvironment, terminalLaunch } = require('./terminal');
 const { launcherProvider } = require('./launcher');
+const { ensureDependencies } = require('./dependencies');
 
 const messages = {
   en: {
@@ -75,7 +76,7 @@ function execute(file, args, timeout) {
     }, (error, stdout, stderr) => {
       if (error) {
         const detail = String(stderr || error.message).trim();
-        reject(new Error(detail));
+        reject(Object.assign(new Error(detail), { code: error.code }));
         return;
       }
       resolve(stdout);
@@ -84,14 +85,26 @@ function execute(file, args, timeout) {
 }
 
 async function listContexts(config) {
-  const kubectlPath = config.get('kubectlPath', 'kubectl');
+  const kubectlPath = dependencyPaths.kubectlPath || config.get('kubectlPath', 'kubectl');
   const kubeconfig = config.get('kubeconfig', '').trim();
   const args = ['config', 'view', '-o', 'json'];
   if (kubeconfig) args.push('--kubeconfig', kubeconfig);
   return parseContexts(await execute(kubectlPath, args, config.get('commandTimeout', 15000)));
 }
 
+let dependencyCheck;
+let storageRoot;
+const dependencyPaths = {};
+function checkDependencies() {
+  if (!dependencyCheck) {
+    dependencyCheck = ensureDependencies(vscode, execute, { root: storageRoot, paths: dependencyPaths })
+      .finally(() => { dependencyCheck = undefined; });
+  }
+  return dependencyCheck;
+}
+
 async function openK9s() {
+  if (!await checkDependencies()) return;
   const config = vscode.workspace.getConfiguration('jaewonK9s');
   const text = localizedMessages();
   let contexts;
@@ -109,7 +122,7 @@ async function openK9s() {
   });
   if (!selected) return;
 
-  const k9sPath = config.get('k9sPath', 'k9s');
+  const k9sPath = dependencyPaths.k9sPath || config.get('k9sPath', 'k9s');
   try {
     await execute(k9sPath, ['version'], config.get('commandTimeout', 15000));
   } catch (error) {
@@ -132,7 +145,8 @@ async function terminalZoom(command) {
   await vscode.commands.executeCommand(command);
 }
 
-function activate(context) {
+async function activate(context) {
+  storageRoot = context.globalStorageUri?.fsPath;
   const report = fn => async () => {
     try {
       await fn();
@@ -148,6 +162,7 @@ function activate(context) {
     vscode.commands.registerCommand('jaewonK9s.zoomOut', report(() => terminalZoom('workbench.action.terminal.fontZoomOut'))),
     vscode.commands.registerCommand('jaewonK9s.zoomReset', report(() => terminalZoom('workbench.action.terminal.fontZoomReset')))
   );
+  await checkDependencies();
 }
 
 function deactivate() {}

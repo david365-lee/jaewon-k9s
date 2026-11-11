@@ -18,15 +18,16 @@
 ## 요구 사항
 
 - 데스크톱용 VS Code 1.90 이상
-- `kubectl` 설치 및 `PATH` 등록 또는 `jaewonK9s.kubectlPath` 설정
-- K9s 설치 및 `PATH` 등록 또는 `jaewonK9s.k9sPath` 설정
+- 최초 자동 설치를 위한 인터넷 연결 (이미 설치된 프로그램이나 지정한 실행 경로도 사용 가능)
 - 사용할 컨텍스트가 포함된 kubeconfig
 
 확장 패키지에는 K9s와 kubectl이 포함되지 않습니다. 원격 클러스터 연결에는 VS Code 호스트의 네트워크, VPN, 인증 플러그인 및 자격 증명이 필요합니다. VS Code 버전은 Docker Desktop 없이 사용할 수 있습니다.
 
 ## 사용 방법
 
-1. 확장을 설치하고 VS Code와 동일한 사용자 환경에서 `kubectl`과 `k9s`가 실행되는지 확인합니다.
+확장 설치 후 VS Code 시작 단계에서 자동 활성화되어 K9s와 kubectl을 확인합니다. 기본 명령이 없으면 공식 배포본(K9s v0.51.0, kubectl v1.37.2)을 다운로드하고 SHA-256을 검증한 뒤 확장 전용 저장소에 자동 설치합니다. 관리자 권한과 PATH 변경은 필요 없습니다. Windows·macOS·Linux의 x64/arm64를 지원합니다. 기존 설치 및 사용자가 지정한 경로를 우선하며, 다운로드 실패 시 설치 안내·실행 경로 설정·재시도 버튼을 제공합니다. kubeconfig와 클러스터 인증은 사용자가 준비해야 합니다.
+
+1. 확장을 설치하고 필수 프로그램 자동 설치가 끝날 때까지 기다립니다.
 2. 명령 팔레트에서 **Jaewon K9s: Kubernetes 컨텍스트에서 K9s 열기**를 실행하거나 `Ctrl+Alt+K`(macOS는 `Cmd+Alt+K`)를 누릅니다.
 3. 검색 가능한 목록에서 컨텍스트를 선택합니다. 로컬·원격 구분, 현재 컨텍스트, 클러스터와 API 주소가 항목에 표시됩니다.
 4. 선택한 컨텍스트를 명시해 새 통합 터미널에서 K9s를 실행합니다.
@@ -77,10 +78,10 @@ npm test
 npm run package
 ```
 
-패키징 명령은 `jaewon-k9s-0.1.9.vsix`를 생성합니다. 로컬 설치 명령:
+패키징 명령은 `jaewon-k9s-0.1.11.vsix`를 생성합니다. 로컬 설치 명령:
 
 ```powershell
-code --install-extension jaewon-k9s-0.1.9.vsix
+code --install-extension jaewon-k9s-0.1.11.vsix
 ```
 
 VS Code 패키지 아이콘은 투명 배경의 128×128 PNG인 [`icon.png`](https://github.com/david365-lee/jaewon-k9s/blob/main/vscode/icon.png)입니다. 편집 가능한 벡터 원본은 [`icon.svg`](https://github.com/david365-lee/jaewon-k9s/blob/main/vscode/icon.svg)이며, 같은 PNG를 Marketplace 확장 목록에도 사용할 수 있습니다.
@@ -90,7 +91,7 @@ VS Code 패키지 아이콘은 투명 배경의 128×128 PNG인 [`icon.png`](htt
 Marketplace에 공개된 확장은 게시자 관리 포털에서 업데이트할 수 있습니다.
 
 1. manifest, 현지화된 이름과 설명, 아이콘, 번역 README 및 `docs/marketplace-description.<locale>.md`를 검토합니다.
-2. VSIX를 빌드하고 테스트합니다. 필요하면 `npx @vscode/vsce package --out jaewon-k9s-0.1.9.vsix`로 출력 파일명을 지정합니다.
+2. VSIX를 빌드하고 테스트합니다. 필요하면 `npx @vscode/vsce package --out jaewon-k9s-0.1.11.vsix`로 출력 파일명을 지정합니다.
 3. Visual Studio Marketplace의 게시자 관리 페이지에서 **Jaewon K9s → More Actions → Update**를 선택한 뒤 VSIX를 업로드합니다.
 
 새 확장을 등록하는 대신 기존 `jaewon-k9s` 항목을 업데이트해야 합니다. 아이콘과 현지화된 확장 메타데이터는 manifest와 패키지에 포함됩니다.

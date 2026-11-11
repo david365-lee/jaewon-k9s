@@ -1,5 +1,7 @@
 # VS Code 用 Jaewon K9s
 
+インストール後、VS Code 起動時に自動的に有効化され、不足する K9s v0.51.0 と kubectl v1.37.2 を公式配布元から取得し SHA-256 検証後に拡張専用ストレージへ自動インストールします。管理者権限や PATH 変更は不要です。Windows・macOS・Linux の x64/arm64 に対応します。既存のインストールと指定パスを優先し、失敗時は案内・設定・再確認を提供します。初回はインターネット接続が必要です。kubeconfig と認証は利用者が準備してください。
+
 **Jaewon K9s** は、ローカルにインストールされた K9s を VS Code の統合ターミナルで起動する無料拡張機能です。起動前にローカルまたはリモートの Kubernetes コンテキストを選択できます。親ディレクトリにある Docker Desktop 拡張機能とは別製品です。
 
 [한국어](https://github.com/david365-lee/jaewon-k9s/blob/main/vscode/README.md) · [English](https://github.com/david365-lee/jaewon-k9s/blob/main/vscode/README.en.md) · [简体中文](https://github.com/david365-lee/jaewon-k9s/blob/main/vscode/README.zh-CN.md) · [Marketplace 掲載説明](https://github.com/david365-lee/jaewon-k9s/blob/main/vscode/docs/marketplace-description.ja.md)
@@ -18,8 +20,7 @@
 ## 必要条件
 
 - VS Code 1.90 以降（デスクトップ版）
-- `kubectl` をインストールして `PATH` に追加するか、`jaewonK9s.kubectlPath` を設定
-- K9s をローカルにインストールして `PATH` に追加するか、`jaewonK9s.k9sPath` を設定
+- 自動セットアップ用のインターネット接続、または既存の実行ファイル
 - 使用するコンテキストを含む kubeconfig
 
 K9s と kubectl は拡張機能に同梱されません。リモートクラスターには VS Code ホストからのネットワーク、VPN、認証プラグイン、認証情報が必要です。この VS Code 版に Docker Desktop は不要です。
@@ -77,10 +78,10 @@ npm test
 npm run package
 ```
 
-`jaewon-k9s-0.1.9.vsix` が作成されます。次のコマンドでローカルにインストールできます。
+`jaewon-k9s-0.1.11.vsix` が作成されます。次のコマンドでローカルにインストールできます。
 
 ```powershell
-code --install-extension jaewon-k9s-0.1.9.vsix
+code --install-extension jaewon-k9s-0.1.11.vsix
 ```
 
 VS Code パッケージのアイコンは透明背景の 128×128 PNG [`icon.png`](https://github.com/david365-lee/jaewon-k9s/blob/main/vscode/icon.png) です。編集用ベクターソースは [`icon.svg`](https://github.com/david365-lee/jaewon-k9s/blob/main/vscode/icon.svg) で、同じ PNG を拡張機能の Marketplace 掲載画像にも使用できます。
@@ -90,7 +91,7 @@ VS Code パッケージのアイコンは透明背景の 128×128 PNG [`icon.png
 既存の Marketplace 掲載を発行者管理ページから更新します。
 
 1. manifest、各言語のメタデータ、アイコン、翻訳 README、および `docs/marketplace-description.<locale>.md` を確認します。
-2. VSIX をビルドしてテストします。出力名を指定する場合は `npx @vscode/vsce package --out jaewon-k9s-0.1.9.vsix` を実行します。
+2. VSIX をビルドしてテストします。出力名を指定する場合は `npx @vscode/vsce package --out jaewon-k9s-0.1.11.vsix` を実行します。
 3. Visual Studio Marketplace 発行者管理ページで **Jaewon K9s → More Actions → Update** を選び、VSIX をアップロードします。
 
 新しい拡張を作成せず、既存の `jaewon-k9s` 掲載を更新してください。アイコンとローカライズされた拡張メタデータは manifest とパッケージに含まれます。

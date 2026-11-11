@@ -1,5 +1,7 @@
 # Jaewon K9s for VS Code
 
+安装扩展后会在 VS Code 启动时自动激活，从官方来源下载缺少的 K9s v0.51.0 和 kubectl v1.37.2，验证 SHA-256 后自动安装到扩展专用存储，无需管理员权限或修改 PATH。支持 Windows、macOS 和 Linux 的 x64/arm64。优先使用现有安装和自定义路径；失败时提供安装指南、路径设置和重试。首次安装需要网络；kubeconfig 和集群认证仍需自行配置。
+
 **Jaewon K9s** 是一款免费的 VS Code 扩展，可在集成终端中启动本机安装的 K9s。启动前可选择本地或远程 Kubernetes 上下文。它与上级目录中的 Docker Desktop 扩展是两个独立产品。
 
 [한국어](https://github.com/david365-lee/jaewon-k9s/blob/main/vscode/README.md) · [English](https://github.com/david365-lee/jaewon-k9s/blob/main/vscode/README.en.md) · [日本語](https://github.com/david365-lee/jaewon-k9s/blob/main/vscode/README.ja.md) · [Marketplace 上架说明](https://github.com/david365-lee/jaewon-k9s/blob/main/vscode/docs/marketplace-description.zh-CN.md)
@@ -18,8 +20,7 @@
 ## 要求
 
 - VS Code 1.90 或更高版本（桌面版）
-- 已安装且位于 `PATH` 的 `kubectl`，或设置 `jaewonK9s.kubectlPath`
-- 本机已安装且位于 `PATH` 的 K9s，或设置 `jaewonK9s.k9sPath`
+- 自动安装所需的网络连接，或已有工具及自定义执行路径
 - 包含所需上下文的 kubeconfig
 
 此扩展不捆绑 K9s 或 kubectl。连接远程集群需要 VS Code 主机具备可用的网络、VPN、认证插件和凭据。此 VS Code 版本不需要 Docker Desktop。
@@ -77,10 +78,10 @@ npm test
 npm run package
 ```
 
-命令将生成 `jaewon-k9s-0.1.9.vsix`。可使用以下命令本地安装：
+命令将生成 `jaewon-k9s-0.1.11.vsix`。可使用以下命令本地安装：
 
 ```powershell
-code --install-extension jaewon-k9s-0.1.9.vsix
+code --install-extension jaewon-k9s-0.1.11.vsix
 ```
 
 VS Code 包使用透明背景的 128×128 PNG [`icon.png`](https://github.com/david365-lee/jaewon-k9s/blob/main/vscode/icon.png) 作为图标；可编辑的矢量源文件是 [`icon.svg`](https://github.com/david365-lee/jaewon-k9s/blob/main/vscode/icon.svg)。同一 PNG 也可用于扩展 Marketplace 页面。
@@ -90,7 +91,7 @@ VS Code 包使用透明背景的 128×128 PNG [`icon.png`](https://github.com/da
 通过发布者管理页面更新现有 Marketplace 扩展：
 
 1. 检查 manifest、本地化元数据、图标、翻译后的 README，以及 `docs/marketplace-description.<locale>.md`。
-2. 构建并测试 VSIX。若要指定文件名，请运行 `npx @vscode/vsce package --out jaewon-k9s-0.1.9.vsix`。
+2. 构建并测试 VSIX。若要指定文件名，请运行 `npx @vscode/vsce package --out jaewon-k9s-0.1.11.vsix`。
 3. 在 Visual Studio Marketplace 发布者管理页面中选择 **Jaewon K9s → More Actions → Update**，然后上传 VSIX。
 
 请更新现有的 `jaewon-k9s` 扩展，而不是创建新扩展。图标和本地化扩展元数据已包含在 manifest 和包中。

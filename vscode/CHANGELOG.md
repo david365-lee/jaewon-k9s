@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.1.11 - 2026-11-11
+
+- Activate automatically at VS Code startup after extension installation.
+- Automatically install missing default K9s v0.51.0 and kubectl v1.37.2 into extension storage from official sources with SHA-256 verification.
+- Support Windows, macOS, and Linux x64/arm64 without administrator privileges or PATH changes; reuse existing installations and preserve custom paths.
+- Keep setup recovery actions for download failures and unsupported platforms.
+
+## 0.1.10 - 2026-11-11
+
+- Check K9s and kubectl on first activation and before selecting a context.
+- Offer localized installation guide, executable path settings, and retry actions when a required program cannot run.
+- Re-read configured paths when retrying; stop launch cleanly when setup is dismissed.
+
+
 ## 0.1.9 - 2026-10-24
 
 - Add precise wheel zoom in the K9s sidebar: accumulate 120px of normalized wheel input, change by 1px, and limit rapid bursts to one change per 180ms.

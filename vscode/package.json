@@ -2,7 +2,7 @@
   "name": "jaewon-k9s",
   "displayName": "%extension.displayName%",
   "description": "%extension.description%",
-  "version": "0.1.9",
+  "version": "0.1.11",
   "publisher": "jaewon-lee",
   "author": "jaewon",
   "license": "MIT",
@@ -29,7 +29,7 @@
     "remote cluster"
   ],
   "main": "./src/extension.js",
-  "activationEvents": [
+  "activationEvents": ["onStartupFinished",
     "onCommand:jaewonK9s.open",
     "onCommand:jaewonK9s.zoomIn",
     "onCommand:jaewonK9s.zoomOut",
@@ -129,5 +129,9 @@
   },
   "devDependencies": {
     "@vscode/vsce": "3.6.2"
+  },
+  "dependencies": {
+    "adm-zip": "^0.6.1",
+    "tar": "^7.5.22"
   }
 }
